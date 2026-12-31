@@ -18,8 +18,8 @@ export class DenizSes{
   basla(a){ if(a.ad==='balina'&&this.S.mod==='yaris') this.balina(.62,a.y?a.y*.6:rg(.3)); }
   kare(dt,K,a,hz){ const S=this.S,O=S.OY.O,C=O.canli,t=this.ac.currentTime,s=a.kon.s,_=(p,v,z=.3)=>S._t(p,v,z); if(!C) return; if(C.ses!==this.hk){ this.hk=(k,x,y,z,g,b)=>k==='vur'?this.vur(x,y,z,g):this.basla(b); C.ses=this.hk; }
     const kr=karanlik(s),tu=tunelde(s),lm=Math.max(1-sm(230,420,s),sm(4080,4240,s)),ac_=1-Math.max(tu,0),L=this.z; const E=K.matrixWorld.elements,yn=((E[0]*-a.R[2]+E[2]*-a.R[8])>.8?0:1);
-    for(let i=0;i<2;i++){ const w=this.dv[i],y=i?1:-1; let d=C.duv(s,y); d=isFinite(d)?Math.max(3,d-y*a.kon.d):200; const q=(1-lm*.72)/(1+(d/25)**2),n=1+.09*Math.sin(t*(.7+i*.2)+i*2)+.06*Math.sin(t*1.9+i); _(w.a.k.gain,q*n*.52*(1+.5*tu),.2); _(w.b.k.gain,q*n*.17*(1-.6*tu),.2); _(w.c.k.gain,q*n*.05*(1-.85*tu),.2); }
-    const dg=.55+.45*Math.sin(t*.62)*Math.sin(t*.23+1); _(this.dl.k.gain,lm*.34*(.35+dg*.65),.4); _(this.dl2.k.gain,lm*.045*dg*dg,.4); _(this.tn.k.gain,tu*(.55+.12*Math.sin(t*1.3)),.3); _(this.lv.k.gain,kr*.9,.5); _(this.ug.gain,kr*.16+tu*.05,.6);
+    for(let i=0;i<2;i++){ const w=this.dv[i],y=i?1:-1; let d=C.duv(s,y); d=isFinite(d)?Math.max(3,d-y*a.kon.d):200; const q=(1-lm*.72)/(1+(d/25)**2),n=1+.09*Math.sin(t*(.7+i*.2)+i*2)+.06*Math.sin(t*1.9+i); _(w.a.k.gain,q*n*.52*(1+.5*tu),.2); _(w.b.k.gain,q*n*.11*(1-.6*tu),.2); _(w.c.k.gain,q*n*.014*(1-.85*tu),.2); }
+    const dg=.55+.45*Math.sin(t*.62)*Math.sin(t*.23+1); _(this.dl.k.gain,lm*.34*(.35+dg*.65),.4); _(this.dl2.k.gain,lm*.026*dg*dg,.4); _(this.tn.k.gain,tu*(.55+.12*Math.sin(t*1.3)),.3); _(this.lv.k.gain,kr*.9,.5); _(this.ug.gain,kr*.16+tu*.05,.6);
     if((L.mr-=dt)<0){ L.mr=2.2+rs()*5; const v=lm*.05+(1-tu)*(1-kr)*.010; if(v>.004) this.marti(v*(.5+rs()*.7),rg(.8)); }
     if((L.bl-=dt)<0){ L.bl=17+rs()*22; if(lm<.5) this.balina(.26+.2*tu,rg(.7)); }
     if((L.kb-=dt)<0){ L.kb=.7+rs()*2.4; if(tu>.4) this.kabarcik(2+Math.floor(rs()*5),.035,rg(.7)); }

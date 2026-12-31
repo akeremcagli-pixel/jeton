@@ -36,7 +36,7 @@ export function kur({kendi,haber,uyeAc,oyna,calm,acik}){
   async function kopya(t){ try{ await navigator.clipboard.writeText(t); haber('Kopyalandı, istediğin yere yapıştır'); return true; }catch(e){ prompt('Bağlantı',t); return false; } }
   const meydan=(k,d)=>yolla({title:'Jeton',text:`${ad(k)}: ${T[k].f(d)}. Geçebilir misin?`,url:AD+'#oyun-'+k});
   function paylas(){ const g=$('pyI'); if(!g.src) g.src='kapak/afis.jpg'; $('paylas').showModal(); if(!af) fetch('kapak/afis.jpg').then(r=>r.ok?r.blob():null).then(b=>{ if(b) af=new File([b],'jeton.jpg',{type:'image/jpeg'}); }).catch(()=>{}); }
-  $('pyB').onclick=()=>$('pyB').setAttribute('aria-pressed',$('pyB').getAttribute('aria-pressed')!=='true'); $('pyG').hidden=!navigator.share; $('pyG').onclick=()=>yolla({title:'Jeton',text:metin,url:AD,...(af?{files:[af]}:{})}); $('pyK').onclick=()=>kopya(AD); $('pyW').href='https://wa.me/?text='+encodeURIComponent(metin+' '+AD);
+  $('pyB').onclick=()=>$('pyB').setAttribute('aria-pressed',$('pyB').getAttribute('aria-pressed')!=='true'); $('pyG').hidden=$('pyA').hidden=!navigator.share; $('pyG').onclick=()=>yolla({title:'Jeton',text:metin,url:AD}); $('pyA').onclick=()=>yolla({title:'Jeton',text:metin,url:AD,...(af?{files:[af]}:{})}); $('pyK').onclick=()=>kopya(AD); $('pyW').href='https://wa.me/?text='+encodeURIComponent(metin+' '+AD);
   document.addEventListener('click',e=>{ if(e.target.closest('[data-ac=paylas]')) paylas(); });
   if(uzak){ sekmeler(); tablo(); gonder().catch(()=>{}).then(yenile); }
   return {basla,don,uyeDegisti,zirve,yenile,AD:T}; }
