@@ -125,6 +125,7 @@ export class Arac{
     if(!nT){ // havada: küçük sönüm + burnu gidişe hizala
       const s=this.I[0]*.55; TX-=w[0]*s; TY-=w[1]*s*.8; TZ-=w[2]*s; }
     else if(uy<.86&&uy>.1){ const s=t.m*18*(1-uy); TX-=uz*s; TZ+=ux*s; } // yan yatmaya karşı
+    if(D.dik&&uy<.94){ const s=t.m*D.dik*sm(.94,.60,uy),q=this.I[0]*1.6*sm(.94,.75,uy); TX-=uz*s+w[0]*q; TZ+=ux*s-w[2]*q; } // denge yardımı: tümsekte devrilmeye başlayan araba toparlanır
     v[0]+=FX/t.m*dt; v[1]+=FY/t.m*dt; v[2]+=FZ/t.m*dt; this.tw(TX,TY,TZ,dt);
     this.govde(dt); const wl=Math.hypot(w[0],w[1],w[2]); if(wl>9){ const s=9/wl; w[0]*=s; w[1]*=s; w[2]*=s; }
     p[0]+=v[0]*dt; p[1]+=v[1]*dt; p[2]+=v[2]*dt; const q=this.q,[qx,qy,qz,qw]=q,h=.5*dt; q[0]+=h*(w[0]*qw+w[1]*qz-w[2]*qy); q[1]+=h*(w[1]*qw+w[2]*qx-w[0]*qz); q[2]+=h*(w[2]*qw+w[0]*qy-w[1]*qx); q[3]-=h*(w[0]*qx+w[1]*qy+w[2]*qz); const l=1/Math.hypot(...q); q[0]*=l; q[1]*=l; q[2]*=l; q[3]*=l; this.vf=vf; this.vl=vl; this.wy=wy; this.darbe*=Math.exp(-dt*6); }
