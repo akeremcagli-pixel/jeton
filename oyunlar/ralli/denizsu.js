@@ -65,7 +65,7 @@ void main(){ vec3 P=vP,V=uKam-P; float D=length(V); V/=D; vec3 N0=normalize(vN);
 #endif
  if(D<90.) e+=(texture(uSn,vec2(uv.x*.29,uv.y*.17+uf*.26)).rg*2.-1.)*.13*SM(90.,12.,D); vec3 N=normalize(N0-Tu*e.x-Tv*e.y); vec2 tb=vB.xy;
  float a1=texture(uGur,vec2(uv.x*.047,uv.y*.0085+uf*.062)).g,a2=texture(uGur,vec2(uv.x*.19+.4,uv.y*.024+uf*.19)).r,a3=texture(uGur,vec2(uv.x*.61,uv.y*.083+uf*.55)).g,fk=a1*.42+a2*.33+a3*.25,kop=0.,ince=1.;
- if(vT<2){ vec2 tq=vec2(uv.x*.23,uv.y*.23+uf*.16); vec4 q1=texture(uGur,tq),q2=texture(uGur,tq*2.7+vec2(.3,uf*.21)); float tb2=q1.g*.55+q2.g*.45; ince=.74+.5*q2.g; kop=SM(1.02-.98*vB.z,1.22-.72*vB.z,tb2*.62+fk*.38); kop+=SM(.62,.84,fk)*.24*SM(26.,2.,t); float y=vA.z; if(tb.x>vB.y-60.&&y<7.){ float k=y+1.6*(q1.r-.5)+1.3*(q2.g-.5)+.5*sin(uf*.9+uv.x*.21); kop=max(kop,SM(2.5,.2,k)*SM(.26,.60,tb2+.22*SM(1.6,.0,k))); } } else kop=SM(.68,.88,fk)*.18;
+ if(vT<2){ vec2 tq=vec2(uv.x*.23,uv.y*.23+uf*.16); vec4 q1=texture(uGur,tq),q2=texture(uGur,tq*2.7+vec2(.3,uf*.21)); float tb2=q1.g*.55+q2.g*.45; float kv=tb2*.62+fk*.38; kop=SM(1.00-.98*vB.z,1.30-.66*vB.z,kv); ince=.52+.62*SM(.30,.66,q2.g*.55+q1.g*.45)+.16*(kop-.5); kop+=SM(.62,.84,fk)*.24*SM(26.,2.,t); float y=vA.z; if(tb.x>vB.y-60.&&y<7.){ float k=y+1.6*(q1.r-.5)+1.3*(q2.g-.5)+.5*sin(uf*.9+uv.x*.21); kop=max(kop,SM(2.5,.2,k)*SM(.26,.60,tb2+.22*SM(1.6,.0,k))); } } else kop=SM(.68,.88,fk)*.18;
  for(int i=0;i<uVn;i++){ float a=uZ-uVur[i].w; if(uVur[i].w<0.&&uVur[i].w>-50.){ kop=max(kop,SM(2.9,1.1,length((P-uVur[i].xyz)*vec3(1.,.8,1.)))*(.15+1.15*fk)); continue; } if(a<0.||a>2.8) continue; float q=length(P-uVur[i].xyz),r=1.1+6.2*sqrt(a),h=(q-r)/(.45+.9*a); kop=max(kop,exp(-h*h)*(1.-a/2.8)*(.35+1.1*fk)+SM(1.5+1.4*a,.2,q)*exp(-a*1.5)*1.2); } kop=SAT(kop);
 #endif
  float nv=max(dot(N,V),.02),fr=us5(1.-nv),F0=.02+.98*fr; vec3 R=reflect(-V,N),T1=refract(-V,N,.7502); 
@@ -84,12 +84,13 @@ void main(){ vec3 P=vP,V=uKam-P; float D=length(V); V/=D; vec3 N0=normalize(vN);
 #ifndef HZ
  if(uCnB.z>.5&&kop<.97){ vec4 k=texture(uCnT,gl_FragCoord.xy*uCnB.xy+ek*vec2(1.,-1.)*min(1.0/D,.022)); c=c*(1.-k.a)+k.rgb; }
 #endif
+ { float m=dot(e-ek*.72,vec2(dot(Tu,uS)*.6,1.)); m=max(m,-.5*m); c*=1.+min(m*3.4*SM(150.,15.,D),.9)*(1.-.8*kr); }
  if(vT<2){ float ar=SAT(-dot(N0,uS)+.35); c+=vec3(.16,.80,.72)*exp(-max(t,0.)*.50)*(.25+1.1*ar)*(1.-kr)*.50; }
 #endif
  c=c*(1.-F0)+yn*F0; vec3 Hh=normalize(V+uS); float nh=max(dot(N,Hh),0.),al=.0125; vec3 kc=cross(N,Hh); float pd=al/max(al*al*nh*nh+dot(kc,kc),1e-6); c+=uGunC*gv*(min(pd*pd*.0796/max(nv,.25),90.)*(.02+.98*us5(1.-max(dot(V,Hh),0.)))*step(0.,dot(N,uS)));
  vec3 ko=(uGunC*(gv*(.26+.42*max(dot(N0,uS),0.))+.09)+uGokC*.80)*mix(1.,.03,kr)*vec3(.88,.91,.92);
 #ifndef YUZ
- ko+=SR0*exp(-KD*max(t,0.))*(.55*(1.-gv))*(1.-kr*.97); ko*=ince;
+ ko+=SR0*exp(-KD*max(t,0.))*(.55*(1.-gv))*(1.-kr*.97); ko*=mix(vec3(.70,.90,1.)*ince,vec3(ince),SAT(ince));
 #endif
  c=mix(c,ko,kop*.94);
  oC=CIKIS(mix(c,vSis.rgb,vSis.a)); }`;
