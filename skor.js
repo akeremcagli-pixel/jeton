@@ -31,12 +31,12 @@ export function kur({kendi,haber,uyeAc,oyna,calm,acik}){
   $('dvK').onclick=()=>{ $('davet').hidden=true; uyeAc(); }; $('dvS').onclick=()=>{ $('davet').hidden=true; yaz('skorSonra',oku('skorSonra',0)+1); };
   async function uyeDegisti(){ $('davet').hidden=true; if(uye()){ yaz('skorSonra',0); let r={}; try{ r=await gonder(); }catch(e){} await yenile(); const L=Object.entries(r); if(L.length){ const [k,s]=L.sort((a,b)=>a[1]-b[1])[0]; haber(`Adın tahtada: ${ad(k)}, ${s}. sıra`); } } else yenile(); }
   // ---- paylaşma
-  const AD='https://akeremcagli-pixel.github.io/jeton/'; let af=null; const metin='Zirzopya oyun salonu: ralliler ve sekiz oyun daha. İndirmek yok, bağlantıya dokun, oyna.';
+  const AD='https://akeremcagli-pixel.github.io/jeton/'; let af=null; const metin='Jeton oyun salonu: ralliler ve sekiz oyun daha. İndirmek yok, bağlantıya dokun, oyna.';
   async function yolla(v){ try{ if(navigator.share){ if(v.files&&!navigator.canShare?.(v)) delete v.files; await navigator.share(v); return true; } }catch(e){ if(e.name==='AbortError') return true; } return kopya((v.text?v.text+' ':'')+v.url); }
   async function kopya(t){ try{ await navigator.clipboard.writeText(t); haber('Kopyalandı, istediğin yere yapıştır'); return true; }catch(e){ prompt('Bağlantı',t); return false; } }
-  const meydan=(k,d)=>yolla({title:'Zirzopya',text:`${ad(k)}: ${T[k].f(d)}. Geçebilir misin?`,url:AD+'#oyun-'+k});
-  function paylas(){ const g=$('pyI'); if(!g.src) g.src='kapak/afis.jpg'; $('paylas').showModal(); if(!af) fetch('kapak/afis.jpg').then(r=>r.ok?r.blob():null).then(b=>{ if(b) af=new File([b],'zirzopya.jpg',{type:'image/jpeg'}); }).catch(()=>{}); }
-  $('pyB').onclick=()=>$('pyB').setAttribute('aria-pressed',$('pyB').getAttribute('aria-pressed')!=='true'); $('pyG').hidden=$('pyA').hidden=!navigator.share; $('pyG').onclick=()=>yolla({title:'Zirzopya',text:metin,url:AD}); $('pyA').onclick=()=>yolla({title:'Zirzopya',text:metin,url:AD,...(af?{files:[af]}:{})}); $('pyK').onclick=()=>kopya(AD); $('pyW').href='https://wa.me/?text='+encodeURIComponent(metin+' '+AD);
+  const meydan=(k,d)=>yolla({title:'Jeton',text:`${ad(k)}: ${T[k].f(d)}. Geçebilir misin?`,url:AD+'#oyun-'+k});
+  function paylas(){ const g=$('pyI'); if(!g.src) g.src='kapak/afis.jpg'; $('paylas').showModal(); if(!af) fetch('kapak/afis.jpg').then(r=>r.ok?r.blob():null).then(b=>{ if(b) af=new File([b],'jeton.jpg',{type:'image/jpeg'}); }).catch(()=>{}); }
+  $('pyB').onclick=()=>$('pyB').setAttribute('aria-pressed',$('pyB').getAttribute('aria-pressed')!=='true'); $('pyG').hidden=$('pyA').hidden=!navigator.share; $('pyG').onclick=()=>yolla({title:'Jeton',text:metin,url:AD}); $('pyA').onclick=()=>yolla({title:'Jeton',text:metin,url:AD,...(af?{files:[af]}:{})}); $('pyK').onclick=()=>kopya(AD); $('pyW').href='https://wa.me/?text='+encodeURIComponent(metin+' '+AD);
   document.addEventListener('click',e=>{ if(e.target.closest('[data-ac=paylas]')) paylas(); });
   if(uzak){ sekmeler(); tablo(); gonder().catch(()=>{}).then(yenile); }
   return {basla,don,uyeDegisti,zirve,yenile,AD:T}; }
