@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akeremcagli-pixel.github.io/jeton/sitemap.xml
